@@ -1,0 +1,373 @@
+/* =========================
+   Global Styling
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-decoration: none !important;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+body {
+  overflow-x: hidden !important;
+  background-color: #f7f9fc;
+}
+
+/* =========================
+   Main Content
+========================= */
+/* Default (mobile/tablet) */
+.main-content {
+  margin-top: 10px;
+  margin-left: 0 !important;
+  transition: margin-left 0.3s ease !important;
+}
+
+/* Desktop (large screens) */
+@media (min-width: 992px) {
+  body.sidebar-open .main-content {
+    margin-left: 250px !important;
+  }
+
+  body:not(.sidebar-open) .main-content {
+    margin-left: 0 !important;
+  }
+}
+
+/* =========================
+   Header
+========================= */
+.header {
+  background-color: #3f51b5;
+  color: white;
+}
+
+.form-control::placeholder {
+  color: #ccc;
+}
+
+.icon-btn {
+  color: white;
+  background: none;
+  border: none;
+}
+
+.icon-btn:focus,
+.icon-btn:active,
+.icon-btn:focus-visible,
+.form-control:focus,
+button:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* =========================
+   Search Bar Responsive
+========================= */
+.search-full,
+.search-full input {
+  height: 50px;
+}
+
+@media (max-width: 640px) {
+  .search-full {
+    display: none !important;
+  }
+
+  .search-icon {
+    display: inline-block !important;
+  }
+}
+
+@media (min-width: 640px) {
+  .search-full {
+    display: flex !important;
+  }
+
+  .search-icon {
+    display: none !important;
+  }
+}
+
+/* =========================
+   Sidebar
+========================= */
+#sidebar {
+  background-color: #f8f9fa;
+  color: #333;
+  border-right: 1px solid #ddd;
+  z-index: 1299;
+  transition: transform 0.3s ease-in-out, top 0.1s ease-in-out;
+  transform: translateX(-100%);
+  position: fixed;
+  top: 70px;
+  left: 0;
+  height: 100vh;
+  width: 250px;
+}
+
+body.sidebar-open #sidebar {
+  transform: translateX(0);
+}
+
+body.scrolled #sidebar {
+  top: 0 !important;
+}
+
+@media (max-width: 640px) {
+  #sidebar {
+    top: 80px;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* =========================
+   Sidebar Links
+========================= */
+#sidebar .nav-link {
+  font-weight: 500;
+  color: #333;
+  transition: background 0.2s ease;
+}
+
+#sidebar .nav-link:hover {
+  background-color: #e9ecef;
+  border-radius: 5px;
+  color: #000;
+}
+
+#sidebar .fa {
+  width: 20px;
+  text-align: center;
+}
+
+/* =========================
+   Dropdown Menu
+========================= */
+.dropdown-menu .dropdown-item:hover {
+  color: #000;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+}
+
+/* =========================
+   Profile Section
+========================= */
+.profile-card {
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  border: none;
+  margin-bottom: 20px;
+  background-color: #fff;
+}
+
+.profile-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 5px solid #0d6efd;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  color: #0d6efd;
+  font-weight: 600;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.info-label {
+  color: #6c757d;
+  font-weight: 600;
+  width: 130px;
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+
+.edit-button {
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+/* =========================
+   List Items (e.g., Bills)
+========================= */
+.list-group-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  border: none;
+  padding: 0.75rem 1rem;
+}
+
+.list-group-item:not(:last-child) {
+  border-bottom: 1px solid #ddd;
+}
+
+.list-group-item .badge {
+  margin-left: auto;
+}
+
+.list-group-item .btn {
+  width: 100%;
+}
+
+@media (min-width: 576px) {
+  .list-group-item {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .list-group-item .btn {
+    width: auto;
+  }
+}
+
+/* =========================
+   Buttons
+========================= */
+.btn {
+  font-size: 0.85rem;
+}
+
+.custom-btn {
+  background: transparent !important;
+  color: #3f51b5 !important;
+  border: none !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.custom-btn:hover {
+  background-color: #3f51b5 !important;
+  color: #fff !important;
+}
+
+/* =========================
+   Index Page Styles
+========================= */
+.last-updated {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.newsfeed h3 {
+  font-size: 18px;
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+
+.newsfeed-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.newsfeed-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #dee2e6;
+  color: #555;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+.newsfeed-text {
+  font-size: 14px;
+}
+
+.card-header {
+  font-weight: 600;
+  font-size: 16px;
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.input-group-text {
+  background-color: #fff;
+  border-right: 0;
+}
+
+.form-control {
+  border-left: 0;
+}
+
+/* Custom Table */
+.my-custom-table th,
+.my-custom-table td {
+  padding: 16px !important;
+  background-color: #f0f0f0 !important;
+  color: #222 !important;
+  border: 1px solid #ccc !important;
+  font-size: 14px !important;
+}
+
+.my-custom th,
+.my-custom td {
+  padding: 16px;
+  font-size: 14px;
+}
+
+/* =========================
+   Progress Bar
+========================= */
+.progress {
+  height: 4px;
+  background-color: #e9ecef;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background-color: #3f51b5;
+  border-radius: 30px;
+}
+
+/* =========================
+   Filter Box
+========================= */
+.filter-box {
+  background-color: #f8f9fa;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.filter-box .form-control,
+.filter-box .form-select {
+  border-radius: 8px;
+}
+
+.filter-box .btn-primary {
+  background-color: #ff7f50;
+  border-color: #ff7f50;
+}
+
+.filter-box .btn-primary:hover {
+  background-color: #ff6333;
+  border-color: #ff6333;
+}
+
+.filter-box .btn-outline-secondary {
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .filter-box .text-lg-end {
+    text-align: left !important;
+    margin-top: 1rem;
+  }
+}
